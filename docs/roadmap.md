@@ -76,6 +76,7 @@ Un modelo diminuto entrenado en la CPU de la Deck, pieza a pieza. Cada tarea dej
 | A4 | Muestreo: temperatura, top-k y top-p; qué cambia en lo que escribe. | pendiente |
 | A5 | Lección puente: qué separa este modelo de uno de 9B (parámetros, contexto, memoria, datos). | pendiente |
 | T2 | El modelo diminuto pasa por la mesa como su primer tipo: conjunto, receta, ejecución y medida registrados con el contrato de T1. | pendiente |
+| S8 | Barrido de leves de `contract.py`: `callable()` admite una clase, `validate_case` no comprueba que el tipo pasara por `admit` y lanza `TypeError` con un `type_name` no hashable. | pendiente |
 
 ## `0.3.0` «Medición: la línea base por rol»
 

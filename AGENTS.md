@@ -90,6 +90,7 @@ Cada sesión puede correr en un contenedor temporal: **lo que no está subido no
   mitad de tarea y se cierra con `python3 .claude/gw/scripts/handoff.py close-row <rama>` en el último commit antes de su PR; no
   edites a mano la de otra rama.
 - Merge, nunca rebase: las ramas están subidas.
+- `version/*` solo admite PR: no se hace `checkout` de ella para trabajar; se parte de `origin/version/X.Y.Z` con `git switch -c <rama> --no-track`.
 - **A `main` solo con confirmación de la persona**, y se apunta en la bitácora. Según `pushToProtected` de
   `.claude/gw.json`, se sube directo (`direct`: `.githooks/pre-push` pide la marca de revisión) o por pull request (`pr`: un
   gancho de Claude Code pide la marca antes de crearlo o fusionarlo; un push directo la sigue pidiendo).
