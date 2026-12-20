@@ -22,3 +22,24 @@ venv/
 # galivelop-workflow:gitignore end
 # galivelop-workflow: private, never committed
 .claude/gw.local.json
+
+# galivelop-model-creator: the repo holds how models are made, never what is made (INV-1, DEC-14).
+# Weights, adapters, datasets, checkpoints and run outputs live in the local data folder, outside the repo.
+*.safetensors
+*.gguf
+*.ggml
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+*.npz
+*.npy
+*.parquet
+*.arrow
+/checkpoints/
+/runs/
+/outputs/
+/weights/
+/datasets/
