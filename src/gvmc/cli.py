@@ -5,7 +5,9 @@ from collections.abc import Sequence
 
 import json
 
-from gvmc import __version__, machine, paths
+from pathlib import Path
+
+from gvmc import __version__, machine, paths, registry
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -19,6 +21,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_paths.add_argument("--create", action="store_true", help="crea las carpetas que falten")
     p_machine = sub.add_parser("machine", help="inventario de la máquina: CPU, memoria, Vulkan y motores instalados")
     p_machine.add_argument("--json", action="store_true", help="salida en JSON")
+    p_runs = sub.add_parser("runs", help="registro de ejecuciones y medidas (INV-5, INV-8)")
+    p_runs.add_argument("--json", action="store_true", help="salida en JSON")
+    p_runs.add_argument("--check", metavar="ARCHIVO", help="valida un registro suelto (kind: run o measure) y sale 1 si no vale")
     return parser
 
 
@@ -29,6 +34,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _paths(args.create)
     if args.command == "machine":
         return _machine(args.json)
+    if args.command == "runs":
+        return _runs(args.json, args.check)
     parser.print_help()
     return 0
 
@@ -59,4 +66,32 @@ def _machine(as_json: bool) -> int:
         print(f"gpu     {gpu.name} [{gpu.kind}] {gpu.driver}, Vulkan {gpu.api}")
     for name, version in info.engines.items():
         print(f"{name:<12} {version}")
+    return 0
+
+
+def _runs(as_json: bool, check: str | None) -> int:
+    if check:
+        kind, errors = registry.validate_file(Path(check))
+        for error in errors:
+            print(f"gvmc: {check}: {error}", file=sys.stderr)
+        if not errors:
+            print(f"{check}: {kind} válido")
+        return 1 if errors else 0
+    try:
+        root = paths.data_root()
+    except ValueError as exc:
+        print(f"gvmc: {exc}", file=sys.stderr)
+        return 2
+    runs = registry.list_runs(root / "runs")
+    if as_json:
+        print(json.dumps(runs, indent=2, ensure_ascii=False))
+        return 0
+    if not runs:
+        print("sin ejecuciones registradas")
+    for run in runs:
+        rec = run["record"]
+        state = rec.get("status", "?") if not run["errors"] else "INVÁLIDA"
+        print(f"{run['dir']:<24} {state:<9} {rec.get('started', '?')}")
+        for error in run["errors"]:
+            print(f"  - {error}")
     return 0
