@@ -1,7 +1,8 @@
 # Retro de la versión 0.1.0 «Esqueleto de la mesa» (2026-12-21)
 
-**Estado:** pendiente de la decisión de la persona sobre P1 a P4. Ya aplicadas, aprobadas por la persona en `gw-opt-tokens`:
-T2, T3 y T4 (en `claude/r2-opt-tokens`).
+**Estado:** decidida por la persona el 2026-12-21, que sigue todas las recomendaciones. Aprobadas: P1 (aplicada: fila `S8`
+en `0.2.0`), P2 (práctica de cada sesión, sin archivos), P3 y P4 (para el flujo). Aplicadas T2, T3 y T4 de `gw-opt-tokens`.
+Rechazada: acortar `docs/branches.md`; se lee por tramos con `sed -n`.
 
 Cubre S2 a S6 y T1, y la fase 1 de `version/0.1.0` → `main` (revisión sin graves; un medio arreglado en el PR #11).
 Fuentes: el cierre de la versión (28 llamadas y un subagente revisor), [`pending.md`](pending.md) y `task.py deviations`
