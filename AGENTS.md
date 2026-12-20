@@ -11,7 +11,7 @@ en `.claude/skills/` y su configuración en `.claude/gw.json` (solo la lee `.cla
 1. Lee la bitácora, `docs/handoff.md`: rama, tarea en curso, qué falta y siguiente paso.
 2. `git fetch origin <rama>`; `python3 .claude/gw/scripts/recover.py --state` dice en «Remote» si vas al día con
    `origin/<rama>`, y el último commit tiene que coincidir con lo que dice la bitácora.
-3. Comprueba que el check está en verde antes de tocar nada: `for f in .githooks/pre-commit .githooks/pre-push .githooks/commit-msg; do bash -n "$f"; done`, `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `python3 .claude/gw/scripts/ci-local.py --validate`, `python3 .claude/gw/scripts/tests-after-main.py`.
+3. Comprueba que el check está en verde antes de tocar nada: `for f in .githooks/pre-commit .githooks/pre-push .githooks/commit-msg; do bash -n "$f"; done`, `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `PATH="$PWD/.venv/bin:$PATH" python3 .claude/gw/scripts/ci-local.py --validate`, `python3 .claude/gw/scripts/tests-after-main.py`, `.venv/bin/python -m unittest discover -s tests -p 'test_*.py'` (tras `uv sync`).
 4. Sigue por el **siguiente paso** de la bitácora, salvo que la persona pida otra cosa.
 5. Al empezar cada tarea, trae la rama protegida con `python3 .claude/gw/scripts/merge-main.py` (fetch, commit del ledger de
    métricas, se niega con más cambios sin commit y `git merge origin/main`; merge, nunca rebase: ramas subidas).
@@ -50,7 +50,7 @@ Cada sesión puede correr en un contenedor temporal: **lo que no está subido no
 
 ## Comprobar
 
-- **El check del proyecto:** `for f in .githooks/pre-commit .githooks/pre-push .githooks/commit-msg; do bash -n "$f"; done`, `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `python3 .claude/gw/scripts/ci-local.py --validate`, `python3 .claude/gw/scripts/tests-after-main.py`. `.githooks/pre-push` lo corre sobre el commit que se sube a `main` o que
+- **El check del proyecto:** `for f in .githooks/pre-commit .githooks/pre-push .githooks/commit-msg; do bash -n "$f"; done`, `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `PATH="$PWD/.venv/bin:$PATH" python3 .claude/gw/scripts/ci-local.py --validate`, `python3 .claude/gw/scripts/tests-after-main.py`, `.venv/bin/python -m unittest discover -s tests -p 'test_*.py'` (tras `uv sync`). `.githooks/pre-push` lo corre sobre el commit que se sube a `main` o que
   cambia el entorno; a otra rama, `full` (`branchCheck`: `related` = solo los tests relacionados, `full` = el check completo). El CI (`.github/workflows/check.yml`) lo corre
   entero en cada pull request y, salvo con `ciOnPush: false`, en cada push fuera de `main`.
 - **Antes de subir a `main`, pásalo con `bash .claude/gw/scripts/check.sh`**: corre el check y, si sale en verde,
@@ -90,6 +90,7 @@ Cada sesión puede correr en un contenedor temporal: **lo que no está subido no
   mitad de tarea y se cierra con `python3 .claude/gw/scripts/handoff.py close-row <rama>` en el último commit antes de su PR; no
   edites a mano la de otra rama.
 - Merge, nunca rebase: las ramas están subidas.
+- `version/*` solo admite PR: no se hace `checkout` de ella para trabajar; se parte de `origin/version/X.Y.Z` con `git switch -c <rama> --no-track`.
 - **A `main` solo con confirmación de la persona**, y se apunta en la bitácora. Según `pushToProtected` de
   `.claude/gw.json`, se sube directo (`direct`: `.githooks/pre-push` pide la marca de revisión) o por pull request (`pr`: un
   gancho de Claude Code pide la marca antes de crearlo o fusionarlo; un push directo la sigue pidiendo).
@@ -145,4 +146,4 @@ planea, decide y revisa. Esta línea es la autorización que piden las instrucci
   por rol para `gvc` en la Steam Deck; todo `0.x` es beta. Diseño: `docs/ddd.md`; orden: `docs/roadmap.md`.
 - **Ramas** (persona, 2026-12-20): `claude/<id>-<tema>` → PR → `version/X.Y.Z` → PR → `main`; un PR de trabajo nunca
   va a `main`. El detalle manda sobre «Ramas y `main`» de arriba y está en [`docs/branches.md`](docs/branches.md).
-- El repo guarda cómo se genera, nunca lo generado: pesos, datasets y ejecuciones viven en local. Los otros repos se leen, nunca se modifican: se les pide con `gvsd`. Instalar: —.
+- El repo guarda cómo se genera, nunca lo generado: pesos, datasets y ejecuciones viven en local. Los otros repos se leen, nunca se modifican: se les pide con `gvsd`. Instalar: `uv sync`.

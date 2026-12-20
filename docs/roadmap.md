@@ -57,12 +57,12 @@ Dónde enchufar un tipo de modelo, con sus registros y sin que entre un peso en 
 
 | Id | Tarea | Estado |
 |---|---|---|
-| S2 | Paquete Python `gvmc` con `uv` (orden `gvmc`, `--version`), tests y su orden en el check y en el CI. | pendiente |
-| S3 | Guarda de INV-1 (el repo guarda cómo se genera, no lo generado): un script del check rechaza pesos, adaptadores, GGUF, datasets, checkpoints y salidas de ejecuciones versionados (extensión y tamaño). | pendiente |
-| S4 | Carpeta de datos fuera del repo (pesos, conjuntos, ejecuciones): disposición y `gvmc paths`. | pendiente |
-| S5 | Inventario de la máquina (`gvmc machine`): CPU, memoria, Vulkan, motores instalados y sus versiones. | pendiente |
-| S6 | Registro de ejecuciones y medidas (INV-5, INV-8): esquema, validación y `gvmc runs`. | pendiente |
-| T1 | Contrato de tipo de modelo (fuente de datos, verificador, entrenador, servidor) y de caso; guardas de INV-11 (el núcleo no importa de tipos ni casos) e INV-12 (sin verificador no hay tipo). | pendiente |
+| S2 | Paquete Python `gvmc` con `uv` (orden `gvmc`, `--version`), tests y su orden en el check y en el CI. | hecho (2026-12-20) |
+| S3 | Guarda de INV-1 (el repo guarda cómo se genera, no lo generado): un script del check rechaza pesos, adaptadores, GGUF, datasets, checkpoints y salidas de ejecuciones versionados (extensión y tamaño). | hecho (2026-12-20) |
+| S4 | Carpeta de datos fuera del repo (pesos, conjuntos, ejecuciones): disposición y `gvmc paths`. | hecho (2026-12-20) |
+| S5 | Inventario de la máquina (`gvmc machine`): CPU, memoria, Vulkan, motores instalados y sus versiones. | hecho (2026-12-20) |
+| S6 | Registro de ejecuciones y medidas (INV-5, INV-8): esquema, validación y `gvmc runs`. | hecho (2026-12-20) |
+| T1 | Contrato de tipo de modelo (fuente de datos, verificador, entrenador, servidor) y de caso; guardas de INV-11 (el núcleo no importa de tipos ni casos) e INV-12 (sin verificador no hay tipo). | hecho (2026-12-20) |
 
 ## `0.2.0` «Aula I: un modelo desde cero»
 
@@ -76,6 +76,7 @@ Un modelo diminuto entrenado en la CPU de la Deck, pieza a pieza. Cada tarea dej
 | A4 | Muestreo: temperatura, top-k y top-p; qué cambia en lo que escribe. | pendiente |
 | A5 | Lección puente: qué separa este modelo de uno de 9B (parámetros, contexto, memoria, datos). | pendiente |
 | T2 | El modelo diminuto pasa por la mesa como su primer tipo: conjunto, receta, ejecución y medida registrados con el contrato de T1. | pendiente |
+| S8 | Barrido de leves de `contract.py`: `callable()` admite una clase, `validate_case` no comprueba que el tipo pasara por `admit` y lanza `TypeError` con un `type_name` no hashable. | pendiente |
 
 ## `0.3.0` «Medición: la línea base por rol»
 
