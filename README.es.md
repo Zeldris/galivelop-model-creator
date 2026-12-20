@@ -8,8 +8,8 @@ puede usar el agente de programación local de Galivelop.
 
 ## Estado
 
-Beta, fase de diseño (`0.0.0`): todavía no hay código. Todas las versiones `0.x` son beta. El diseño está en el DDD
-(`docs/ddd.md`) y el orden de entrega, por versiones, en el roadmap (`docs/roadmap.md`).
+Beta, fase de diseño (`0.0.0`): todavía no hay código. Todas las versiones `0.x` son beta. El diseño está en el
+[DDD](docs/ddd.md) y el orden de entrega, por versiones, en el [roadmap](docs/roadmap.md).
 
 ## Cómo se desarrolla
 

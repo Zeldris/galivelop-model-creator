@@ -19,7 +19,7 @@ claude/<id>-<tema>  ──PR──▶  version/X.Y.Z  ──PR──▶  main  (
 
 1. La rama de trabajo sale de la rama de la versión en curso:
    `git switch -c claude/<id>-<tema> --no-track origin/version/X.Y.Z`. El `<id>` es el de la tarea en
-   `docs/roadmap.md`, en minúscula (`claude/d1-ddd`).
+   [roadmap](roadmap.md), en minúscula (`claude/d1-ddd`).
 2. Su pull request va a `version/X.Y.Z`, **nunca a `main`**: `gh pr create --base version/X.Y.Z`.
 3. Al empezar cada tarea se trae la rama de versión, con merge y nunca con rebase:
    `git fetch origin version/X.Y.Z && git merge origin/version/X.Y.Z`. `merge-main.py` trae `main`, que solo cambia

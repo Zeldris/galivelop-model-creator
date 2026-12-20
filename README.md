@@ -8,8 +8,8 @@ used by the Galivelop local coding agent.
 
 ## Status
 
-Beta, design phase (`0.0.0`): there is no code yet. Every `0.x` release is a beta. The design is in the DDD
-(`docs/ddd.md`) and the delivery order, by version, in the roadmap (`docs/roadmap.md`); both are in Spanish.
+Beta, design phase (`0.0.0`): there is no code yet. Every `0.x` release is a beta. The design is in the
+[DDD](docs/ddd.md) and the delivery order, by version, in the [roadmap](docs/roadmap.md); both are in Spanish.
 
 ## How it is developed
 
