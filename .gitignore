@@ -1,0 +1,45 @@
+# galivelop-workflow:gitignore begin (managed block; rerun apply.py --init to refresh it)
+# common
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+.claude/settings.local.json
+*.gw-tmp
+__pycache__/
+.claude/worktrees/
+# python
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+/build/
+/dist/
+# galivelop-workflow:gitignore end
+# galivelop-workflow: private, never committed
+.claude/gw.local.json
+
+# galivelop-model-creator: the repo holds how models are made, never what is made (INV-1, DEC-14).
+# Weights, adapters, datasets, checkpoints and run outputs live in the local data folder, outside the repo.
+*.safetensors
+*.gguf
+*.ggml
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+*.npz
+*.npy
+*.parquet
+*.arrow
+/checkpoints/
+/runs/
+/outputs/
+/weights/
+/datasets/
