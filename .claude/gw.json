@@ -65,14 +65,16 @@
   ],
   "releaseTagPattern": "v[0-9]*",
   "pushToProtected": "pr",
-  "install": [],
+  "install": ["uv sync"],
+  "ciInstall": ["python3 -m pip install --quiet uv", "uv sync"],
   "setup": [],
   "check": [
     "for f in .githooks/pre-commit .githooks/pre-push .githooks/commit-msg; do bash -n \"$f\"; done",
     "python3 .claude/gw/scripts/md-links.py",
     "python3 .claude/gw/scripts/agent-map.py",
-    "python3 .claude/gw/scripts/ci-local.py --validate",
-    "python3 .claude/gw/scripts/tests-after-main.py"
+    "PATH=\"$PWD/.venv/bin:$PATH\" python3 .claude/gw/scripts/ci-local.py --validate",
+    "python3 .claude/gw/scripts/tests-after-main.py",
+    ".venv/bin/python -m unittest discover -s tests -p 'test_*.py'"
   ],
   "checkWrapper": "",
   "checkLockWait": 0,
