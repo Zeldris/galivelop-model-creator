@@ -29,6 +29,19 @@ class DataRootTest(unittest.TestCase):
         with self.assertRaisesRegex(paths.DataDirInRepoError, "INV-1"):
             paths.data_root({"GVMC_DATA": str(REPO / "data")})
 
+    def test_a_git_repo_in_the_home_does_not_refuse_the_default(self):
+        with tempfile.TemporaryDirectory() as h:
+            (Path(h) / ".git").mkdir()
+            with mock.patch.object(Path, "home", return_value=Path(h)):
+                self.assertEqual(paths.data_root({}), Path(h).resolve() / ".local/share/gvmc")
+
+    def test_a_git_repo_below_the_home_still_refuses(self):
+        with tempfile.TemporaryDirectory() as h:
+            (Path(h) / "proj" / ".git").mkdir(parents=True)
+            with mock.patch.object(Path, "home", return_value=Path(h)):
+                with self.assertRaisesRegex(paths.DataDirInRepoError, "INV-1"):
+                    paths.data_root({"GVMC_DATA": str(Path(h) / "proj" / "data")})
+
     def test_relative_path_is_refused_with_the_reason(self):
         with self.assertRaisesRegex(ValueError, "absoluta"):
             paths.data_root({"GVMC_DATA": "datos"})
