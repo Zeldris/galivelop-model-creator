@@ -276,7 +276,7 @@
   "requireRetro": false,
   "agentSignatures": false,
   "commitFormat": "free",
-  "commitRefs": false,
+  "commitRefs": true,
   "commitNext": true,
   "commitTypes": [
     "feat",
