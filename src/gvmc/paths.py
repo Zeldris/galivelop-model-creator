@@ -22,7 +22,10 @@ def data_root(env: dict[str, str] | None = None) -> Path:
     if not root.is_absolute():
         raise ValueError(f"la carpeta de datos tiene que ser una ruta absoluta, no {str(root)!r}")
     root = root.resolve()
+    home = Path.home().resolve()
     for parent in (root, *root.parents):
+        if parent == home or parent in home.parents:
+            break  # un repo de dotfiles en `~` no cuenta: se mira solo lo que hay por debajo de la casa
         if (parent / ".git").exists():
             raise DataDirInRepoError(f"la carpeta de datos {root} está dentro del repo {parent}: INV-1 lo prohíbe")
     return root
