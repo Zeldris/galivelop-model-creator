@@ -62,7 +62,7 @@ Dónde enchufar un tipo de modelo, con sus registros y sin que entre un peso en 
 | S4 | Carpeta de datos fuera del repo (pesos, conjuntos, ejecuciones): disposición y `gvmc paths`. | hecho (2026-12-20) |
 | S5 | Inventario de la máquina (`gvmc machine`): CPU, memoria, Vulkan, motores instalados y sus versiones. | hecho (2026-12-20) |
 | S6 | Registro de ejecuciones y medidas (INV-5, INV-8): esquema, validación y `gvmc runs`. | hecho (2026-12-20) |
-| T1 | Contrato de tipo de modelo (fuente de datos, verificador, entrenador, servidor) y de caso; guardas de INV-11 (el núcleo no importa de tipos ni casos) e INV-12 (sin verificador no hay tipo). | pendiente |
+| T1 | Contrato de tipo de modelo (fuente de datos, verificador, entrenador, servidor) y de caso; guardas de INV-11 (el núcleo no importa de tipos ni casos) e INV-12 (sin verificador no hay tipo). | hecho (2026-12-20) |
 
 ## `0.2.0` «Aula I: un modelo desde cero»
 
