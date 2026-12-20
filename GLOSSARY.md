@@ -29,6 +29,21 @@ mantiene al día (skill `domain-modeling`). El flujo nunca sobrescribe este arch
 
 Los define el [DDD](docs/ddd.md); aquí está cada uno una sola vez.
 
+### La mesa
+
+- **Mesa**: este repo como producto: lo que hace falta para crear, medir y publicar un modelo de cualquier tipo.
+  Su **núcleo** no nombra a ningún consumidor. _Evitar_: taller, fábrica, pipeline.
+- **Tipo de modelo**: una clase de modelo que la mesa sabe hacer, definida por sus cuatro piezas: fuente de datos,
+  verificador, entrenador y servidor. _Evitar_: modalidad, plugin.
+- **Caso**: un modelo concreto para un consumidor, con su tipo, su línea base y su criterio de aceptación.
+  _Evitar_: proyecto, experimento.
+- **Consumidor**: el programa o el repo que usa un modelo hecho en la mesa (`gvc` en el primer caso).
+- **Familia**: un tronco y sus adaptadores, servidos en una misma máquina.
+- **Tronco**: el modelo base que comparte una familia y que se carga una sola vez.
+- **Modelo de rol**: el paquete de una familia para un rol de un flujo de trabajo (`galivelop-reviewer`).
+- **Ciclo de mejora**: uso → salidas verificadas → nuevo ajuste → medida; es por tandas, el modelo no aprende solo.
+  _Evitar_: aprendizaje continuo.
+
 ### Modelos
 
 - **Modelo base**: el modelo abierto de partida, identificado por la huella de sus pesos originales.
@@ -36,11 +51,11 @@ Los define el [DDD](docs/ddd.md); aquí está cada uno una sola vez.
 - **Adaptador**: los pesos pequeños que un ajuste añade a un modelo base (LoRA); solo valen con la base con que se
   entrenaron. _Evitar_: LoRA (es una técnica, no la cosa), fine-tune.
 - **Paquete de modelo**: lo que se publica con un nombre y una versión: base, adaptador si lo hay, cuantización,
-  Modelfile y perfil de servicio. `galivelop-coder` es un paquete. _Evitar_: el modelo, los pesos.
+  Modelfile y perfil de servicio. `galivelop-reviewer` es un paquete. _Evitar_: el modelo, los pesos.
 - **Candidato**: un paquete de modelo que aún no tiene veredicto favorable.
 - **Perfil de servicio**: cómo se sirve un paquete en una máquina (contexto, capas en la GPU, hilos, potencia) y lo
   que cuesta allí (velocidad, memoria, temperatura). _Evitar_: configuración, ajustes.
-- **Máquina objetivo**: la máquina en la que tiene que rendir un paquete; para `galivelop-coder`, la Steam Deck.
+- **Máquina objetivo**: la máquina en la que tiene que rendir un paquete; la primera, la Steam Deck.
 - **Ficha de modelo**: el documento público de un paquete: base, licencia, datos, medidas y límites.
   _Evitar_: model card, README del modelo.
 
@@ -49,7 +64,8 @@ Los define el [DDD](docs/ddd.md); aquí está cada uno una sola vez.
 - **Ejemplo**: una entrada tal como la ve el modelo y la salida que se le enseña, con su verificador y su
   procedencia. _Evitar_: muestra, par.
 - **Procedencia**: de dónde sale un ejemplo y con qué licencia; decide si puede enseñarse.
-- **Verificador**: la comprobación determinista (unos tests, un check) que dice si una salida es buena.
+- **Verificador**: la comprobación determinista (unos tests, un check, una métrica sobre casos etiquetados) que dice
+  si una salida es buena.
   _Evitar_: juez, evaluador.
 - **Conjunto**: una lista congelada de ejemplos con una huella y un solo papel: **entrenamiento** (enseñar),
   **desarrollo** (elegir entre candidatos) o **reserva** (el veredicto final, sin tocar hasta entonces).

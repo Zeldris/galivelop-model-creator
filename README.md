@@ -2,9 +2,10 @@
 
 **English** · [Español](README.es.md)
 
-A workshop to learn how AI models work and to build task-specific ones for the Galivelop repos. The goal of the
-first stable release (`1.0.0`) is **galivelop-coder**: a coding model that makes the most of a Steam Deck and can be
-used by the Galivelop local coding agent.
+A workbench to build AI models of any kind for any Galivelop repo, and to learn how they work along the way. Its
+first case is a family of development models, one per role of the Galivelop local coding agent, that make the most of
+a Steam Deck. The first stable release (`1.0.0`) is the workbench proven end to end: a role model that beats its
+baseline on the Deck, plus a second model of a different kind.
 
 ## Status
 
