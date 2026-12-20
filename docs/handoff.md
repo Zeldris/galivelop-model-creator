@@ -8,10 +8,10 @@
 
 | Campo | Valor |
 |---|---|
-| **Rama** | `claude/s6-registro` (desde `version/0.1.0`, 2026-12-20), con PR a `version/0.1.0` ([`branches.md`](branches.md)). Presupuesto de compactaciones: 0. |
-| **Fase / tarea** | Versión `0.1.0` «Esqueleto de la mesa»: S2 a S5 fusionadas (PR #5 a #8); **S6 hecha** (`src/gvmc/registry.py`: esquemas de ejecución, INV-5, y de medida, INV-8; `gvmc runs [--json]` y `gvmc runs --check ARCHIVO`; `tests/test_registry.py`). Falta T1. Preguntas abiertas: Q-1, Q-2, Q-4, Q-5, Q-7 y Q-9 ([`questions.md`](questions.md)); ninguna bloquea `0.1.0` ni `0.2.0`. |
-| **Último punto estable** | El commit de S6 en `claude/s6-registro`: check completo en verde en local; CI de la rama sin mirar. |
-| **Siguiente paso** | Tras fusionar el PR de `claude/s6-registro` en `version/0.1.0`: **T1** (contrato de tipo de modelo y de caso; guardas INV-11 e INV-12) en `claude/t1-contrato`, sesión nueva, `opus medium` por ser diseño. Antes de `0.3.0`, responder Q-4, empezando por `grilling`. |
+| **Rama** | `claude/t1-contrato` (desde `version/0.1.0`, 2026-12-20), con PR a `version/0.1.0` ([`branches.md`](branches.md)). Presupuesto de compactaciones: 0. |
+| **Fase / tarea** | Versión `0.1.0` «Esqueleto de la mesa»: S2 a S6 fusionadas (PR #5 a #9); **T1 hecha** (`src/gvmc/contract.py`: `ModelType` con sus cuatro piezas, `Case`, `admit` que se niega sin verificador, INV-12; `src/gvmc/inv11.py`: el núcleo no importa de `gvmc.types` ni `gvmc.cases`; `tests/test_contract.py`). Con T1 se cierra `0.1.0`. Preguntas abiertas: Q-1, Q-2, Q-4, Q-5, Q-7 y Q-9 ([`questions.md`](questions.md)); ninguna bloquea `0.2.0`. |
+| **Último punto estable** | El commit de T1 en `claude/t1-contrato`: check completo en verde en local; CI de la rama sin mirar. |
+| **Siguiente paso** | Fusionar el PR de `claude/t1-contrato` en `version/0.1.0` y cerrar `0.1.0` (tres fases antes de `main`, con confirmación de la persona). Después `0.2.0`: **A1** (tokenizador a mano) en `claude/a1-tokenizador`. Antes de `0.3.0`, responder Q-4, empezando por `grilling`. |
 | **Check** | `for f in .githooks/pre-commit .githooks/pre-push .githooks/commit-msg; do bash -n "$f"; done`, `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `PATH="$PWD/.venv/bin:$PATH" python3 .claude/gw/scripts/ci-local.py --validate`, `python3 .claude/gw/scripts/tests-after-main.py`, `.venv/bin/python -m unittest discover -s tests -p 'test_*.py'` (tras `uv sync`): verde en local (2026-12-20). Primeros tests propios: los de `tests/test_cli.py`. |
 
 ## Para la próxima publicación

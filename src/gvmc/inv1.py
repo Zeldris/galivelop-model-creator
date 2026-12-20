@@ -38,22 +38,31 @@ def violations(files, size_of):
     return found
 
 
-def tracked_files():
+def repo_root():
+    """Raíz del repo: la de este archivo, nunca el directorio desde el que se llama."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    return subprocess.run(
+        ["git", "rev-parse", "--show-toplevel"], cwd=here, check=True, capture_output=True, text=True
+    ).stdout.strip()
+
+
+def tracked_files(root=None):
     out = subprocess.run(
-        ["git", "ls-files", "-z"], check=True, capture_output=True, text=True
+        ["git", "ls-files", "-z"], cwd=root or repo_root(), check=True, capture_output=True, text=True
     ).stdout
     return [name for name in out.split("\0") if name]
 
 
-def _size(name):
+def _size(name, root=None):
     try:
-        return os.path.getsize(name)
+        return os.path.getsize(os.path.join(root or repo_root(), name))
     except OSError:
         return None
 
 
 def main():
-    found = violations(tracked_files(), _size)
+    root = repo_root()
+    found = violations(tracked_files(root), lambda name: _size(name, root))
     for name, reason in found:
         print(f"INV-1: {name}: {reason}", file=sys.stderr)
     if found:
