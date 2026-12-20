@@ -57,7 +57,7 @@ Dónde enchufar un tipo de modelo, con sus registros y sin que entre un peso en 
 
 | Id | Tarea | Estado |
 |---|---|---|
-| S2 | Paquete Python `gvmc` con `uv` (orden `gvmc`, `--version`), tests y su orden en el check y en el CI. | pendiente |
+| S2 | Paquete Python `gvmc` con `uv` (orden `gvmc`, `--version`), tests y su orden en el check y en el CI. | hecho (2026-12-20) |
 | S3 | Guarda de INV-1 (el repo guarda cómo se genera, no lo generado): un script del check rechaza pesos, adaptadores, GGUF, datasets, checkpoints y salidas de ejecuciones versionados (extensión y tamaño). | pendiente |
 | S4 | Carpeta de datos fuera del repo (pesos, conjuntos, ejecuciones): disposición y `gvmc paths`. | pendiente |
 | S5 | Inventario de la máquina (`gvmc machine`): CPU, memoria, Vulkan, motores instalados y sus versiones. | pendiente |
