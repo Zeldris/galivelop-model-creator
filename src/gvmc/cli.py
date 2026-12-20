@@ -3,7 +3,9 @@ import argparse
 import sys
 from collections.abc import Sequence
 
-from gvmc import __version__, paths
+import json
+
+from gvmc import __version__, machine, paths
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -15,6 +17,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command")
     p_paths = sub.add_parser("paths", help="muestra la carpeta de datos (pesos, conjuntos, ejecuciones), fuera del repo")
     p_paths.add_argument("--create", action="store_true", help="crea las carpetas que falten")
+    p_machine = sub.add_parser("machine", help="inventario de la máquina: CPU, memoria, Vulkan y motores instalados")
+    p_machine.add_argument("--json", action="store_true", help="salida en JSON")
     return parser
 
 
@@ -23,6 +27,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.command == "paths":
         return _paths(args.create)
+    if args.command == "machine":
+        return _machine(args.json)
     parser.print_help()
     return 0
 
@@ -38,4 +44,19 @@ def _paths(create: bool) -> int:
     print(f"data    {root}")
     for name, path in paths.layout(root).items():
         print(f"{name:<7} {path}{'' if path.is_dir() else '  (no existe; gvmc paths --create)'}")
+    return 0
+
+
+def _machine(as_json: bool) -> int:
+    info = machine.inspect()
+    if as_json:
+        print(json.dumps(info.as_dict(), indent=2, ensure_ascii=False))
+        return 0
+    print(f"cpu     {info.cpu_model} ({info.cpu_threads} hilos)")
+    print(f"memoria {info.mem_total_gib} GiB, disponibles {info.mem_available_gib} GiB")
+    print(f"vulkan  {info.vulkan}")
+    for gpu in info.gpus:
+        print(f"gpu     {gpu.name} [{gpu.kind}] {gpu.driver}, Vulkan {gpu.api}")
+    for name, version in info.engines.items():
+        print(f"{name:<12} {version}")
     return 0
