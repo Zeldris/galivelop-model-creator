@@ -1,6 +1,10 @@
 # Retro de la versión 0.0.0 «Diseño» (2026-12-20)
 
-**Estado:** pendiente de la decisión de la persona.
+**Estado:** decidida por la persona el 2026-12-20, que sigue todas las recomendaciones. Aplicadas en
+`claude/cierre-0.0.0`: P2 (regla 8 de `docs/branches.md`), P3 (`commitRefs: true`), P4 (apuntada para S2) y T5.
+Aprobadas sin cambio de archivos: P1, T1 y T3, que son práctica de cada sesión, y T2, que hace la persona en el
+cliente. T4 rechazada: la ventana de compactación se queda como está. Las notas W1 a W4 quedan aprobadas para el
+flujo.
 
 Cubre S1, S7, D1, D2 y D3 y la fase 1 de `version/0.0.0` → `main`. Fuentes: el registro de la sesión que hizo la
 versión (98 llamadas, 2 compactaciones), los 9 commits de `origin/main..version/0.0.0`, la bitácora,

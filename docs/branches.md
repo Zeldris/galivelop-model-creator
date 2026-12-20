@@ -32,6 +32,8 @@ claude/<id>-<tema>  ──PR──▶  version/X.Y.Z  ──PR──▶  main  (
 6. El check completo corre también en la rama de versión como si fuera la subida a `main` (`releaseCheckBranches` de
    `.claude/gw.json` ya trae `version/*`), para que lo que fallaría al publicar salga antes.
 7. Un arreglo de algo ya publicado es una versión de parche: `version/X.Y.(Z+1)` desde `main`, con el mismo camino.
+8. El último commit de una rama de trabajo escribe el *Siguiente paso* de la bitácora como queda **tras** fusionar su
+   PR: `version/X.Y.Z` solo admite PR, así que la fusión no deja nada por apuntar.
 
 ## Por qué
 
