@@ -37,3 +37,24 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Asked: 2026-12-20
 - Question: gvc pidió a gve un formato de artefacto de modelo (adaptador, Modelfile, evidencia) que nadie ha definido. ¿Quién lo define?
 - Recommendation: Lo define este taller (es quien lo produce) en la tarea P1, como propuesta; gve valida la evidencia que lleva dentro y gmod lo cataloga. Se lleva a los otros repos como propuesta, en sus propias sesiones.
+
+## Q-6
+- Refs: D1
+- Status: open
+- Asked: 2026-12-20
+- Question: ¿Qué pesa más en un modelo «nuestro»: que sea útil en gvc cuanto antes (una base adaptada) o que los pesos sean propios desde cero (pequeño y de tarea estrecha)? La persona reabrió DEC-4 el 2026-12-20.
+- Recommendation: Dos líneas que no se estorban: galivelop-coder como base adaptada (es lo que puede ser útil en gvc) y una línea propia desde cero que crece desde el Aula hasta un modelo pequeño de tarea estrecha con uso real. Si solo cabe una, primero la adaptada.
+
+## Q-7
+- Refs: D1
+- Status: open
+- Asked: 2026-12-20
+- Question: ¿Qué presupuesto de cómputo hay (dinero en total o al mes) para entrenar fuera de la Steam Deck?
+- Recommendation: Empezar con 0 EUR (GPU gratuita) y fijar un tope total pequeño, por ejemplo 100 EUR hasta la 1.0.0, que se gasta solo con una medida que lo justifique.
+
+## Q-8
+- Refs: D1
+- Status: open
+- Asked: 2026-12-20
+- Question: Además del coder, ¿qué modelos «a medida para lo que quiera» tienes en la cabeza? Dos o tres ejemplos concretos de tarea.
+- Recommendation: Sin recomendación: es para saber qué tareas hay que analizar. Sirven ejemplos como un revisor de diffs, un autocompletado de un lenguaje o un clasificador de encargos.
