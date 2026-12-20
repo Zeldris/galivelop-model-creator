@@ -1,4 +1,5 @@
 """Guarda de INV-1: lo generado no entra en git."""
+import os
 import subprocess
 import sys
 import unittest
@@ -48,6 +49,15 @@ class RepoTest(unittest.TestCase):
             [sys.executable, "-m", "gvmc.inv1"], capture_output=True, text=True
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
+
+    def test_it_sees_the_whole_repo_from_a_subfolder(self):
+        sub = os.path.join(inv1.repo_root(), "src")
+        proc = subprocess.run(
+            [sys.executable, "-c", "from gvmc import inv1; print(len(inv1.tracked_files()))"],
+            capture_output=True, text=True, cwd=sub,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertGreater(int(proc.stdout), 20)
 
 
 if __name__ == "__main__":

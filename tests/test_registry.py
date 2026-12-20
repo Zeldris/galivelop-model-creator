@@ -112,6 +112,14 @@ class RunsCommandTest(unittest.TestCase):
             self.assertRegex(out, r"r2\s+INVÁLIDA")
             self.assertIn("'seed'", out)
 
+    def test_a_run_file_that_is_not_an_object_does_not_crash(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {"GVMC_DATA": tmp}):
+            (Path(tmp) / "runs" / "a").mkdir(parents=True)
+            (Path(tmp) / "runs" / "a" / "run.json").write_text("[]")
+            code, out, _ = run("runs")
+            self.assertEqual(code, 0)
+            self.assertRegex(out, r"a\s+INVÁLIDA")
+
     def test_empty_data_folder_says_so(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {"GVMC_DATA": tmp}):
             self.assertIn("sin ejecuciones", run("runs")[1])

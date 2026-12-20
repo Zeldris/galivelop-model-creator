@@ -119,6 +119,8 @@ def list_runs(runs_dir: Path) -> list[dict]:
             record = json.loads(run_file.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             record = {}
+        if not isinstance(record, dict):
+            record = {}
         if kind != "run" and not errors:
             errors = ["no es un registro de ejecución"]
         out.append({"dir": run_file.parent.name, "record": record, "errors": errors})
