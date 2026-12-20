@@ -348,7 +348,16 @@
     "^\\.agents/skills/.*\\.md$"
   ],
   "roadmap": false,
-  "roadmapFiles": [],
+  "roadmapFiles": [
+    {
+      "path": "docs/roadmap.md",
+      "done": "hecho",
+      "open": [
+        "pendiente",
+        "en curso"
+      ]
+    }
+  ],
   "selector": {
     "cases": []
   },
@@ -373,7 +382,9 @@
     "rules": [],
     "command": ""
   },
-  "plan": [],
+  "plan": [
+    "docs/roadmap.md"
+  ],
   "taskId": "[A-Z]\\d+(\\.\\d+)?",
   "subagentCap": 30,
   "subagentCapStep": 10,
@@ -559,7 +570,7 @@
     "splitLines": 600
   },
   "gvsd": {
-    "enabled": false,
+    "enabled": true,
     "timeoutSeconds": 15,
     "installRef": "version/0.1.0",
     "fieldMaxChars": 200
