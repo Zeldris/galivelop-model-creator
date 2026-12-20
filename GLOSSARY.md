@@ -50,13 +50,13 @@ Los define el [DDD](docs/ddd.md); aquí está cada uno una sola vez.
   _Evitar_: modelo original, checkpoint.
 - **Adaptador**: los pesos pequeños que un ajuste añade a un modelo base (LoRA); solo valen con la base con que se
   entrenaron. _Evitar_: LoRA (es una técnica, no la cosa), fine-tune.
-- **Paquete de modelo**: lo que se publica con un nombre y una versión: base, adaptador si lo hay, cuantización,
+- **Paquete de modelo**: lo que se genera en local con un nombre y una versión: base, adaptador si lo hay, cuantización,
   Modelfile y perfil de servicio. `galivelop-reviewer` es un paquete. _Evitar_: el modelo, los pesos.
 - **Candidato**: un paquete de modelo que aún no tiene veredicto favorable.
 - **Perfil de servicio**: cómo se sirve un paquete en una máquina (contexto, capas en la GPU, hilos, potencia) y lo
   que cuesta allí (velocidad, memoria, temperatura). _Evitar_: configuración, ajustes.
 - **Máquina objetivo**: la máquina en la que tiene que rendir un paquete; la primera, la Steam Deck.
-- **Ficha de modelo**: el documento público de un paquete: base, licencia, datos, medidas y límites.
+- **Ficha de modelo**: el documento público de un paquete: base, licencia, datos, medidas, límites y cómo rehacerlo.
   _Evitar_: model card, README del modelo.
 
 ### Datos

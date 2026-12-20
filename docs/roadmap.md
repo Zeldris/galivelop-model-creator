@@ -2,7 +2,7 @@
 
 > El orden de entrega, por versiones, de `0.0.0` a `1.0.0`. El porqué de cada peldaño está en el [DDD](ddd.md);
 > cómo viaja el trabajo por las ramas, en [`branches.md`](branches.md). Estado: **segunda redacción (la mesa como
-> producto), pendiente de aprobación de la persona** (2026-12-20, tarea D3).
+> producto), aprobada por la persona** (2026-12-20, tarea D3).
 
 ## Identificadores
 
@@ -46,10 +46,10 @@ El problema planteado y el flujo montado. Sin código.
 | Id | Tarea | Estado |
 |---|---|---|
 | S1 | Instalar Galivelop-workflow v0.11.0 (`gw-init`): repo público, `main` y `version/0.0.0`, licencia dual, README. | hecho (2026-12-20) |
-| D1 | DDD: la mesa, los niveles de creación, contextos, tipos y casos, primer caso por roles, procedencia, invariantes, vecinos. | hecho (2026-12-20; segunda redacción; lo aprueba la persona en D3) |
-| D2 | Roadmap por versiones de `0.0.0` a `1.0.0`. | hecho (2026-12-20; segunda redacción; lo aprueba la persona en D3) |
+| D1 | DDD: la mesa, los niveles de creación, contextos, tipos y casos, primer caso por roles, procedencia, invariantes, vecinos. | hecho (2026-12-20; aprobado en D3) |
+| D2 | Roadmap por versiones de `0.0.0` a `1.0.0`. | hecho (2026-12-20; aprobado en D3) |
 | S7 | Activar GVSDealer (`gvsd`): skills `gvsd-send` y `gvsd-inbox`, alta del repo como `model-creator`. | hecho (2026-12-20) |
-| D3 | La persona aprueba el DDD y el roadmap; las preguntas abiertas se responden antes de la versión que las necesita. | pendiente |
+| D3 | La persona aprueba el DDD y el roadmap; las preguntas abiertas se responden antes de la versión que las necesita. | hecho (2026-12-20) |
 
 ## `0.1.0` «Esqueleto de la mesa»
 
@@ -58,7 +58,7 @@ Dónde enchufar un tipo de modelo, con sus registros y sin que entre un peso en 
 | Id | Tarea | Estado |
 |---|---|---|
 | S2 | Paquete Python `gvmc` con `uv` (orden `gvmc`, `--version`), tests y su orden en el check y en el CI. | pendiente |
-| S3 | Guarda de INV-1: un script del check rechaza pesos, datasets y checkpoints versionados (extensión y tamaño). | pendiente |
+| S3 | Guarda de INV-1 (el repo guarda cómo se genera, no lo generado): un script del check rechaza pesos, adaptadores, GGUF, datasets, checkpoints y salidas de ejecuciones versionados (extensión y tamaño). | pendiente |
 | S4 | Carpeta de datos fuera del repo (pesos, conjuntos, ejecuciones): disposición y `gvmc paths`. | pendiente |
 | S5 | Inventario de la máquina (`gvmc machine`): CPU, memoria, Vulkan, motores instalados y sus versiones. | pendiente |
 | S6 | Registro de ejecuciones y medidas (INV-5, INV-8): esquema, validación y `gvmc runs`. | pendiente |
@@ -168,14 +168,14 @@ Otro tipo de modelo, en pequeño, con un verificador que no son tests. Requiere 
 
 ## `0.10.0` «Candidata a publicación»
 
-Todo lo que rodea a los modelos: papeles, integración y la medida final.
+Todo lo que rodea a los modelos: papeles, integración y la medida final. Se publica la forma de hacerlos, no los pesos.
 
 | Id | Tarea | Estado |
 |---|---|---|
 | B11 | Medida final sobre la reserva en la Deck, por rol: calidad en español y en inglés, servicio y prueba a potencia limitada. | pendiente |
 | B12 | Prueba en uso real: tareas reales de un repo Galivelop con `gvc` y los modelos de rol. | pendiente |
 | R1 | Ficha de cada modelo en inglés y español: base, licencia, datos, medidas y límites. | pendiente |
-| R2 | Pesos publicados con revisión fijada (según Q-3). | pendiente |
+| R2 | Cada modelo se rehace desde el repo: receta, huellas de base y de conjuntos y la orden que lo genera en local; los pesos no salen de la máquina (DEC-14). | pendiente |
 | I2 | Petición de `gvsd` a `galivelop-developer`: entrada del perfil `steam-deck` y celdas del catálogo con su evidencia (`gvc bench propose`). | pendiente |
 | I3 | Petición de `gvsd` a `galivelop-models`: entrada de cada modelo con su `base`, variantes, licencia y huellas. | pendiente |
 | I4 | Evidencia para `gve`: ejecuciones en `gve.agent-run/1` y su comparación antes/después. | pendiente |
@@ -187,5 +187,5 @@ Fin de la beta.
 | Id | Tarea | Estado |
 |---|---|---|
 | R3 | Criterio de aceptación (Q-4) cumplido y registrado con sus veredictos. | pendiente |
-| R4 | Paquetes `1.0.0` publicados y el modelo de rol elegible en `gvc` en la Steam Deck; tag `v1.0.0`. | pendiente |
+| R4 | Paquetes `1.0.0` generados en local desde el repo y el modelo de rol elegible en `gvc` en la Steam Deck; tag `v1.0.0`. | pendiente |
 | R5 | Retro de la beta: qué peldaños rindieron, qué se reutilizó entre casos y qué modelo va después. | pendiente |

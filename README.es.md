@@ -5,7 +5,8 @@
 Una mesa para crear modelos de IA de cualquier tipo para cualquier repo Galivelop, y para aprender cómo funcionan
 mientras se construyen. Su primer caso es una familia de modelos de desarrollo, uno por rol del agente de programación
 local de Galivelop, que exprimen la Steam Deck. La primera versión estable (`1.0.0`) es la mesa probada de punta a
-punta: un modelo de rol que gana a su línea base en la Deck y un segundo modelo de otro tipo.
+punta: un modelo de rol que gana a su línea base en la Deck y un segundo modelo de otro tipo. El repo contiene la forma
+de generar los modelos, nunca los modelos: pesos y datos se quedan en la máquina que los genera.
 
 ## Estado
 

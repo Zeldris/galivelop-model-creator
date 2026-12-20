@@ -145,4 +145,4 @@ planea, decide y revisa. Esta línea es la autorización que piden las instrucci
   por rol para `gvc` en la Steam Deck; todo `0.x` es beta. Diseño: `docs/ddd.md`; orden: `docs/roadmap.md`.
 - **Ramas** (persona, 2026-12-20): `claude/<id>-<tema>` → PR → `version/X.Y.Z` → PR → `main`; un PR de trabajo nunca
   va a `main`. El detalle manda sobre «Ramas y `main`» de arriba y está en [`docs/branches.md`](docs/branches.md).
-- Pesos, datasets y checkpoints nunca van a git. Los otros repos se leen, nunca se modifican: se les pide con `gvsd`. Instalar: —.
+- El repo guarda cómo se genera, nunca lo generado: pesos, datasets y ejecuciones viven en local. Los otros repos se leen, nunca se modifican: se les pide con `gvsd`. Instalar: —.

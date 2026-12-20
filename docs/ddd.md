@@ -1,7 +1,7 @@
 # DDD de galivelop-model-creator
 
 > Diseño del dominio (tarea D1). Segunda redacción, 2026-12-20, tras el análisis con la persona: **el producto es la
-> mesa**, no un modelo. Pendiente de su aprobación (tarea D3). El orden de entrega está en [`roadmap.md`](roadmap.md);
+> mesa**, no un modelo. Aprobado por la persona el 2026-12-20 (tarea D3). El orden de entrega está en [`roadmap.md`](roadmap.md);
 > el vocabulario, en [`GLOSSARY.md`](../GLOSSARY.md); lo que queda por decidir, en [`questions.md`](questions.md).
 
 ## 1. Propósito
@@ -13,6 +13,10 @@ se construyen. Un modelo hecho en la mesa:
 - **exprime la máquina** donde corre; la primera es la Steam Deck;
 - **se sigue mejorando** con lo que deja su uso, y **se clona**: otro modelo es la misma receta con otros datos y otro
   verificador.
+
+**El repo contiene la forma de generar, no lo generado** (persona, 2026-12-20). Aquí viven el código, las recetas, las
+lecciones y los documentos; los modelos y todo lo que sale de una orden (pesos, adaptadores, GGUF, conjuntos,
+checkpoints, ejecuciones) viven en local, en la carpeta de datos de cada máquina, y se rehacen con lo que hay aquí.
 
 El **primer caso** son los modelos de desarrollo para el flujo de `galivelop-developer` (`gvc`), uno por rol. Se elige
 primero porque el código tiene el mejor verificador que existe, los tests; si la mesa no funciona ahí, no funciona en
@@ -97,7 +101,7 @@ Seis contextos que valen para cualquier tipo de modelo y **no nombran a ningún 
 | **Entrenamiento** | Cómo se cambian los pesos. | Receta, conjunto, base con su huella. | Adaptador o pesos, y el registro de la ejecución. |
 | **Paquete** | Cómo se sirve en la máquina objetivo. | Base, adaptador (o ninguno), cuantización. | Paquete de modelo con su perfil de servicio. |
 | **Medición** | Si un candidato es mejor que la línea base. | Candidato, conjunto de desarrollo o reserva. | Veredicto con sus cifras. |
-| **Publicación** | Qué sale de la mesa y con qué papeles. | Candidato con veredicto favorable. | Ficha, pesos publicados, peticiones a los vecinos. |
+| **Publicación** | Qué sale de la mesa y con qué papeles. | Candidato con veredicto favorable. | Ficha con receta y huellas para rehacerlo, peticiones a los vecinos. Los pesos se quedan en local. |
 
 ### 4.2 Tipos de modelo y casos
 
@@ -123,7 +127,7 @@ necesita de ellos se pide con GVSDealer (`gvsd`): una Petición, que acepta la p
 |---|---|---|
 | `galivelop-developer` (`gvc`) | **Consumidor** del primer caso y **proveedor** de bancos y trazas. | Perfil de máquina: `models[]` con `name`, `minAvailableGiB`, `think`. Catálogo de celdas rol × modelo. Bancos por rol: `gvc bench gate`, `worker`, `reviewer`, `role`, `propose`. Trazas `gdev.event/1`. |
 | `galivelop-evaluator` (`gve`) | **Da fe** de la evidencia: registra, valida y compara. No ejecuta. | `gve.agent-run/1` (resultado por tarea con `passed`), `gve.taskset/1` (lotes de trabajo y reserva), `gve compare`. |
-| `galivelop-models` (`gmod`) | **Cataloga** el modelo publicado. | Modelo con campo `base`; cada variante con origen de huella fija, licencia, bytes y motor. |
+| `galivelop-models` (`gmod`) | **Cataloga** el modelo. | Modelo con campo `base`; cada variante con origen de huella fija, licencia, bytes y motor. |
 | `galivelop-shared-dealer` (`gvsd`) | **Mensajería** entre repos. | Petición, Aviso, Entrega y Buzón; este repo está dado de alta como `model-creator`. |
 
 Reparto: **la mesa fabrica, `gve` da fe, `gmod` cataloga, el consumidor usa.** Falta en los contratos (Q-5): nadie ha
@@ -211,7 +215,7 @@ Cada una se convierte en una comprobación en la versión indicada; hasta entonc
 
 | Id | Invariante | Cómo se comprueba | Versión |
 |---|---|---|---|
-| INV-1 | Ni pesos, ni datasets, ni checkpoints entran en git. | Script en el check: extensiones y tamaño de lo versionado. | `0.1.0` |
+| INV-1 | El repo contiene la forma de generar, no lo generado: ni pesos, ni adaptadores, ni GGUF, ni datasets, ni checkpoints, ni salidas de ejecuciones entran en git; viven en la carpeta de datos local. | Script en el check: extensiones y tamaño de lo versionado. | `0.1.0` |
 | INV-2 | Todo ejemplo lleva procedencia y licencia; una fuente prohibida se rechaza. | Validación del conjunto contra el registro de fuentes. | `0.5.0` |
 | INV-3 | La reserva no entra en entrenamiento ni en la elección de candidato. | Conjuntos disjuntos por huella; la reserva se mide una vez por candidato final. | `0.5.0` |
 | INV-4 | Un candidato solo se publica con veredicto `gana` frente a la línea base, medido en la máquina objetivo y por encima del margen de ruido. | La publicación exige el veredicto de ese mismo paquete. | `0.6.0` |
@@ -233,7 +237,7 @@ cuantización y plantilla; el primer caso (roles de `gvc`) y un segundo caso de 
 **Después de `1.0.0`:** más roles y más consumidores; otras máquinas objetivo; ajuste completo, destilación y
 preentrenamiento continuado como recetas de la mesa; imagen y voz; entrenamiento por refuerzo con tests.
 
-**Nunca:** entrenar con salidas de modelos cerrados; versionar pesos o datos; modificar los repos vecinos; publicar una
+**Nunca:** entrenar con salidas de modelos cerrados; versionar nada generado (pesos, datos, ejecuciones); modificar los repos vecinos; publicar una
 cifra sin su medida; un modelo sin verificador.
 
 ## 10. Escalera de hitos
@@ -272,12 +276,13 @@ Cada peldaño se sube solo si el anterior deja una medida. El detalle por tareas
 | DEC-11 | 2026-12-20 | Un rol recibe modelo propio solo con la regla de entrada de la sección 6; qué rol va primero lo decide la medida de `0.3.0`. | Propuesta |
 | DEC-12 | 2026-12-20 | El tronco se elige por medida, no por nombre, entre las bases que cumplen INV-7. | Propuesta |
 | DEC-13 | 2026-12-20 | El verificador es el maestro: solo enseña lo que pasa una comprobación (sección 7). | Propuesta |
+| DEC-14 | 2026-12-20 | Los modelos viven en local: el repo solo contiene la forma de generarlos, nunca lo generado (INV-1). Responde a Q-3. | Persona |
 
-Las propuestas quedan firmes cuando la persona apruebe este documento (tarea D3).
+La persona aprobó este documento el 2026-12-20 (tarea D3): las propuestas quedan firmes.
 
 ## 12. Preguntas abiertas
 
 En [`questions.md`](questions.md), cada una con su recomendación: **Q-1** datos escritos con modelos cerrados, **Q-2**
-dónde se entrena, **Q-3** dónde viven los pesos publicados, **Q-4** el criterio de aceptación del MVP, **Q-5** quién
+dónde se entrena, **Q-4** el criterio de aceptación del MVP, **Q-5** quién
 define el formato de artefacto de modelo, **Q-7** presupuesto de cómputo y **Q-9** cuál es el segundo caso. Ninguna
 bloquea `0.1.0` ni `0.2.0`; Q-4 se cierra antes de `0.3.0`; Q-1, Q-2 y Q-7, antes de `0.5.0`; Q-9, antes de `0.9.0`.

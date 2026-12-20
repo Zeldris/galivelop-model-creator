@@ -5,7 +5,8 @@
 A workbench to build AI models of any kind for any Galivelop repo, and to learn how they work along the way. Its
 first case is a family of development models, one per role of the Galivelop local coding agent, that make the most of
 a Steam Deck. The first stable release (`1.0.0`) is the workbench proven end to end: a role model that beats its
-baseline on the Deck, plus a second model of a different kind.
+baseline on the Deck, plus a second model of a different kind. The repo holds how models are made, never the models:
+weights and datasets stay on the machine that builds them.
 
 ## Status
 

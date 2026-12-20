@@ -19,10 +19,12 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 
 ## Q-3
 - Refs: D1
-- Status: open
+- Status: answered
 - Asked: 2026-12-20
 - Question: ¿Dónde viven los pesos publicados de los modelos de la mesa?
 - Recommendation: Solo en local (fuera del repo) hasta 0.10.0; entonces, en Hugging Face, público y con revisión fijada, que es el origen que pide el catálogo de gmod. La licencia de la base tiene que permitirlo (INV-7).
+- Answer: La persona (2026-12-20): los modelos viven en local y no se suben al repo; el repo solo contiene la forma de generar, no lo generado (DEC-14). Lectura del agente: tampoco se publican pesos fuera mientras ella no lo pida
+- Answered: 2026-12-20
 
 ## Q-4
 - Refs: D1
