@@ -76,4 +76,4 @@ Dos trozos con el vocabulario de 2048:
   Markdown, con tablas), y la muestra de prosa es pequeña. La medida dice que este tokenizador trata peor esos
   documentos, no que la prosa o el español sean peores por sí mismos.
 - **Cada token nuevo rinde menos:** de 256 a 512 el código pasa de 1,00 a 2,02 bytes por token; de 1024 a 2048, de
-  2,46 a 2,84. Y un vocabulario mayor hace más grande el modelo, que es lo que se ve en A2.
+  2,46 a 2,84. Y un vocabulario mayor hace más grande el modelo, que es lo que se ve en [A2](a2-transformer.md).
