@@ -2,7 +2,7 @@
 
 El modelo recibe la lista de tokens de [A1](a1-tokenizador.md) y devuelve, para cada posición, una puntuación por cada
 token del vocabulario: cuánto apuesta por él como el siguiente. Esas puntuaciones se llaman **logits**. Entrenar es
-mover los números del modelo para que puntúe mejor el token que de verdad venía (A3).
+mover los números del modelo para que puntúe mejor el token que de verdad venía ([A3](a3-entrenar.md)).
 
 ## Las piezas
 
@@ -86,4 +86,4 @@ Además de los gradientes y la causalidad, comprueban que una secuencia más lar
 reparte entre las cabezas dan un error claro, que la misma semilla da el mismo modelo, que la pérdida inicial está a
 menos de 0,1 de `ln(V)` (lo que da repartir la apuesta a partes iguales) y que cinco pasos a mano contra el gradiente,
 sobre un mismo lote, la bajan. Eso último solo dice que los gradientes apuntan bien: entrenar de verdad, con datos,
-tiempo y temperatura medidos, es A3.
+tiempo y temperatura medidos, es [A3](a3-entrenar.md).
