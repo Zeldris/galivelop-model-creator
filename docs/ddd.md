@@ -277,6 +277,7 @@ Cada peldaño se sube solo si el anterior deja una medida. El detalle por tareas
 | DEC-12 | 2026-12-20 | El tronco se elige por medida, no por nombre, entre las bases que cumplen INV-7. | Propuesta |
 | DEC-13 | 2026-12-20 | El verificador es el maestro: solo enseña lo que pasa una comprobación (sección 7). | Propuesta |
 | DEC-14 | 2026-12-20 | Los modelos viven en local: el repo solo contiene la forma de generarlos, nunca lo generado (INV-1). Responde a Q-3. | Persona |
+| DEC-15 | 2026-12-21 | En el aula, PyTorch es solo la calculadora de matrices: cada pieza del transformer diminuto tiene su `forward` y su `backward` escritos a mano, y `torch.autograd` solo se usa en los tests, para comprobarlos. CPU ahora (A3); el mismo código corre en GPU cambiando el dispositivo (E1). | Persona |
 
 La persona aprobó este documento el 2026-12-20 (tarea D3): las propuestas quedan firmes.
 

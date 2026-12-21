@@ -8,10 +8,10 @@
 
 | Campo | Valor |
 |---|---|
-| **Rama** | `claude/a1-tokenizador` (desde `version/0.2.0`, 2026-12-21), con PR a `version/0.2.0` ([`branches.md`](branches.md)). Presupuesto de compactaciones: 0. |
-| **Fase / tarea** | Versión `0.2.0` «Aula I»: **A1 hecha** (`src/gvmc/types/tiny/`: `tokenizer.py`, bytes y BPE, y `measure.py`; `tests/test_tokenizer.py`; lección en [`aula/a1-tokenizador.md`](aula/a1-tokenizador.md)). `0.1.0` cerrada. Preguntas abiertas: Q-1, Q-2, Q-4, Q-5, Q-7 y Q-9 ([`questions.md`](questions.md)); ninguna bloquea `0.2.0`. |
-| **Último punto estable** | `0.1.0` publicada: PR #14 fusionado en `main` (2026-12-21), tag `v0.1.0`, CI verde. `version/0.2.0` creada desde `main`. |
-| **Siguiente paso** | En una rama nueva `claude/a2-transformer` desde `origin/version/0.2.0`: **A2** (transformer mínimo: embeddings, atención, bloques; cada parte con su prueba); luego A3 a A5, T2 y el barrido S8. Antes de `0.3.0`, responder Q-4 con `grilling`. |
+| **Rama** | `claude/a2-transformer` (desde `version/0.2.0`, 2026-12-21), con PR a `version/0.2.0` ([`branches.md`](branches.md)) cuando A2 esté completa. Presupuesto de compactaciones: 0. |
+| **Fase / tarea** | Versión `0.2.0` «Aula I»: A1 hecha (PR #15 fusionado). **A2 a medias**: `types/tiny/layers.py` (Linear, Embedding, LayerNorm, GELU, entropía cruzada; ida y vuelta a mano, DEC-15) y `tests/test_layers.py`; torch de CPU en el grupo `aula`. Falta: atención, bloques, el modelo y la lección. Preguntas abiertas: Q-1, Q-2, Q-4, Q-5, Q-7 y Q-9 ([`questions.md`](questions.md)); ninguna bloquea `0.2.0`. |
+| **Último punto estable** | PR #15 (A1) fusionado en `version/0.2.0`; primera mitad de A2 en `claude/a2-transformer`. `0.1.0` publicada (PR #14, tag `v0.1.0`). |
+| **Siguiente paso** | Segunda mitad de **A2** en la misma rama: atención, bloques, modelo completo (cada pieza con su prueba contra autograd) y lección `aula/a2-*.md`; marcar A2 en el roadmap y PR a `version/0.2.0`. Luego A3 a A5, T2 y S8. Antes de `0.3.0`, responder Q-4 con `grilling`. |
 | **Check** | `for f in .githooks/pre-commit .githooks/pre-push .githooks/commit-msg; do bash -n "$f"; done`, `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `PATH="$PWD/.venv/bin:$PATH" python3 .claude/gw/scripts/ci-local.py --validate`, `python3 .claude/gw/scripts/tests-after-main.py`, `.venv/bin/python -m unittest discover -s tests -p 'test_*.py'` (tras `uv sync`): verde en local (2026-12-21). |
 
 ## Para la próxima publicación
