@@ -11,7 +11,7 @@
 | **Rama** | `claude/a3-entrenar` (desde `version/0.2.0`, 2026-12-21). Presupuesto de compactaciones: 0. |
 | **Fase / tarea** | Versión `0.2.0` «Aula I»: A1 y A2 hechas y fusionadas (PR #15 y #16). **A3 en curso**: bucle de entrenamiento del transformer diminuto en la CPU de la Deck. Preguntas abiertas: Q-1, Q-2, Q-4, Q-5, Q-7 y Q-9 ([`questions.md`](questions.md)); ninguna bloquea `0.2.0`. |
 | **Último punto estable** | PR #16 (A2) fusionado en `version/0.2.0`. `0.1.0` publicada (PR #14, tag `v0.1.0`). |
-| **Siguiente paso** | **A3**: código y pruebas hechos y revisados; faltan la ejecución medida con la Deck en reposo (la lanza la sesión cuando la persona libere la máquina) y la lección. El PR de A3 a `version/0.2.0` espera a esa medida. Luego A4, A5, T2 y S8. Antes de `0.3.0`, responder Q-4 con `grilling`. |
+| **Siguiente paso** | **A3**: código y pruebas hechos y revisados; la lección está escrita (`docs/aula/a3-entrenar.md`), con las cifras pendientes; falta la ejecución medida con la Deck en reposo (la lanza la sesión cuando la persona libere la máquina) y rellenarlas. El PR de A3 a `version/0.2.0` espera a esa medida. Luego A4, A5, T2 y S8. Antes de `0.3.0`, responder Q-4 con `grilling`. |
 | **Check** | `for f in .githooks/pre-commit .githooks/pre-push .githooks/commit-msg; do bash -n "$f"; done`, `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `PATH="$PWD/.venv/bin:$PATH" python3 .claude/gw/scripts/ci-local.py --validate`, `python3 .claude/gw/scripts/tests-after-main.py`, `.venv/bin/python -m unittest discover -s tests -p 'test_*.py'` (tras `uv sync`): verde en local (2026-12-21). |
 
 ## Para la próxima publicación
