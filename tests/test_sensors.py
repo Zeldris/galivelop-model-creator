@@ -16,6 +16,21 @@ def fake_hwmon(root: Path, chips: dict[str, dict[str, str]]) -> Path:
     return root
 
 
+class RealSensorsTest(unittest.TestCase):
+    """Humo contra el sysfs de la máquina. Los nombres de chip van escritos aquí, no sacados de `SENSORS`: así un nombre
+    o un archivo equivocado en `sensors.py` falla en vez de saltarse la prueba."""
+
+    def test_the_machine_chips_give_a_reading(self):
+        names = {path.read_text().strip() for path in sensors.HWMON.glob("hwmon*/name")}
+        for kind, chip in (("temperature", "k10temp"), ("power", "amdgpu")):
+            with self.subTest(kind):
+                if chip not in names:
+                    self.skipTest(f"esta máquina no tiene el chip {chip}")
+                value = sensors.read(sensors.HWMON, kind)
+                self.assertIsNotNone(value)
+                self.assertTrue(0 < value < 200, value)
+
+
 class SensorsTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

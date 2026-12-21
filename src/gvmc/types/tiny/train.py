@@ -10,11 +10,14 @@ Deja en la carpeta de datos (nunca en el repo, INV-1): `runs/<id>/recipe.json`, 
 Con la misma semilla, los mismos hilos y las mismas versiones, en la misma máquina sale la misma curva.
 """
 import argparse
+import contextlib
 import hashlib
 import json
 import math
 import platform
 import shlex
+import shutil
+import signal
 import sys
 import sysconfig
 import time
@@ -124,6 +127,33 @@ def _checked(errors: list[str]) -> None:
         raise ValueError("registro inválido: " + "; ".join(errors))
 
 
+class Terminated(BaseException):
+    """SIGTERM (`timeout`, `kill`) o SIGHUP (se cierra la terminal)."""
+
+
+@contextlib.contextmanager
+def signals_as_exceptions():
+    """SIGTERM y SIGHUP, que matarían el proceso sin pasar por `except` ni `finally`, lanzan `Terminated`.
+
+    Una señal ya ignorada (`nohup`) se sigue ignorando.
+    """
+    previous = {}
+
+    def terminate(number, frame):
+        for caught in previous:  # una segunda señal no corta el registro de la primera
+            signal.signal(caught, signal.SIG_IGN)
+        raise Terminated(signal.Signals(number).name)
+
+    try:
+        for number in (signal.SIGTERM, signal.SIGHUP):
+            if signal.getsignal(number) != signal.SIG_IGN:
+                previous[number] = signal.signal(number, terminate)
+        yield
+    finally:
+        for number, handler in previous.items():
+            signal.signal(number, handler)
+
+
 def write_run(run_dir: Path, record: dict) -> None:
     _checked(registry.validate_run(record))
     _write_json(run_dir / "run.json", {"kind": "run", **record})
@@ -217,15 +247,12 @@ def main(argv: Sequence[str] | None = None, *, hwmon: Path = sensors.HWMON) -> i
     started = datetime.now()
     run_id = f"tiny-{started:%Y%m%dT%H%M%S%f}-s{args.seed}"
     run_dir = root / "runs" / run_id
-    run_dir.mkdir()
     command = shlex.join(["python", "-m", "gvmc.types.tiny.train", *argv])
     recipe = {key: value for key, value in vars(args).items() if key != "out"}
     recipe.update(train_files=TRAIN_FILES, held_out_files=HELD_OUT_FILES, device="cpu", dtype=str(DTYPE))
-    _write_json(run_dir / "recipe.json", recipe)
     cpu = machine.parse_cpu_model(Path("/proc/cpuinfo").read_text()) if Path("/proc/cpuinfo").exists() else ""
     record = {
         "id": run_id,
-        "recipe": fingerprint((run_dir / "recipe.json").read_bytes()),
         "seed": args.seed,
         "versions": {"python": platform.python_version(), "torch": torch.__version__, "gvmc": __version__},
         "machine": f"{cpu or platform.machine()} ({args.threads} hilos)",
@@ -234,26 +261,33 @@ def main(argv: Sequence[str] | None = None, *, hwmon: Path = sensors.HWMON) -> i
     }
 
     threads = torch.get_num_threads()
-    torch.set_num_threads(args.threads)
     clock = time.perf_counter()
     sampler = sensors.Sampler(hwmon)
     figures, failure = {}, None
-    try:
-        with sampler:
-            figures = train(args, run_dir, root / "weights" / f"{run_id}.pt", record, sampler)
-    except BaseException as exc:  # una ejecución cortada o rota también queda registrada
-        failure = f"{type(exc).__name__}: {exc}"
-        raise
-    finally:
-        torch.set_num_threads(threads)
-        record["duration_s"] = round(time.perf_counter() - clock, 2)
-        record["sensors"] = sampler.summary()
-        record["status"] = "failed" if failure else "ok"
-        if failure:
-            record["failure"] = failure
-        # Si falla antes de leer los datos o de crear el modelo, no hay huella que poner y el registro no sería válido.
-        if "base" in record:
-            write_run(run_dir, record)
+    with signals_as_exceptions():
+        run_dir.mkdir()
+        try:
+            _write_json(run_dir / "recipe.json", recipe)
+            record["recipe"] = fingerprint((run_dir / "recipe.json").read_bytes())
+            torch.set_num_threads(args.threads)
+            with sampler:
+                figures = train(args, run_dir, root / "weights" / f"{run_id}.pt", record, sampler)
+        except BaseException as exc:  # una ejecución cortada o rota también queda registrada
+            failure = f"{type(exc).__name__}: {exc}"
+            raise
+        finally:
+            torch.set_num_threads(threads)
+            record["duration_s"] = round(time.perf_counter() - clock, 2)
+            record["sensors"] = sampler.summary()
+            record["status"] = "failed" if failure else "ok"
+            if failure:
+                record["failure"] = failure
+            # Sin la huella de los datos o del modelo el registro no sería válido y `gvmc runs` no vería la carpeta:
+            # una ejecución rota antes de tenerlas no deja nada. SIGKILL o un corte de luz no pasan por aquí.
+            if "base" in record:
+                write_run(run_dir, record)
+            else:
+                shutil.rmtree(run_dir)
 
     figures["wall-time"] = (record["duration_s"], "s", {})
     for kind, stats in record["sensors"].items():

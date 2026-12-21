@@ -2,9 +2,12 @@
 import contextlib
 import io
 import json
+import os
+import signal
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import torch
 
@@ -76,6 +79,42 @@ class TrainTest(unittest.TestCase):
         self.assertEqual(run["errors"], [])
         self.assertEqual(run["record"]["status"], "failed")
         self.assertIn("ArithmeticError", run["record"]["failure"])
+
+    def test_sigterm_and_sighup_leave_the_run_recorded_as_failed(self):
+        for number in (signal.SIGTERM, signal.SIGHUP):
+            with self.subTest(number.name):
+                def unhandled(*_):  # sin el manejador de `train`, la señal se pierde en vez de matar los tests
+                    pass
+
+                self.addCleanup(signal.signal, number, signal.signal(number, unhandled))
+                out = self.root / number.name
+
+                def kill(*args, number=number):
+                    os.kill(os.getpid(), number)
+                    return 0.0
+
+                with (mock.patch.object(train, "lr_at", kill), contextlib.redirect_stdout(io.StringIO()),
+                      self.assertRaisesRegex(train.Terminated, number.name)):
+                    train.main([*TINY, "--out", str(out)], hwmon=self.hwmon)
+                self.assertIs(signal.getsignal(number), unhandled)
+                [run] = registry.list_runs(out / "runs")
+                self.assertEqual(run["errors"], [])
+                self.assertEqual(run["record"]["status"], "failed")
+                self.assertEqual(run["record"]["failure"], f"Terminated: {number.name}")
+
+    def test_a_run_broken_before_the_model_exists_leaves_no_folder(self):
+        cut = mock.patch.object(train, "read_files", side_effect=KeyboardInterrupt)
+        for label, extra, patch, error in (
+            ("ancho que no reparte entre cabezas", ["--n-embd", "9"], contextlib.nullcontext(), ValueError),
+            ("Ctrl-C leyendo los datos", [], cut, KeyboardInterrupt),
+        ):
+            with self.subTest(label):
+                out = self.root / label
+                with patch, contextlib.redirect_stdout(io.StringIO()), self.assertRaises(error) as raised:
+                    train.main([*TINY, *extra, "--out", str(out)], hwmon=self.hwmon)
+                if error is ValueError:
+                    self.assertIn("n_head", str(raised.exception))
+                self.assertEqual(list((out / "runs").iterdir()), [])
 
     def test_a_data_dir_inside_a_repo_is_refused(self):
         (self.root / "repo" / ".git").mkdir(parents=True)
