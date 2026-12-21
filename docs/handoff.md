@@ -8,11 +8,11 @@
 
 | Campo | Valor |
 |---|---|
-| **Rama** | `claude/r2-opt-tokens` (desde `version/0.1.0`, 2026-12-21), con PR a `version/0.1.0` ([`branches.md`](branches.md)). Presupuesto de compactaciones: 0. |
-| **Fase / tarea** | Versión `0.1.0` «Esqueleto de la mesa»: S2 a S6 fusionadas (PR #5 a #9); **T1 hecha** (`src/gvmc/contract.py`: `ModelType` con sus cuatro piezas, `Case`, `admit` que se niega sin verificador, INV-12; `src/gvmc/inv11.py`: el núcleo no importa de `gvmc.types` ni `gvmc.cases`; `tests/test_contract.py`). Con T1 se cierra `0.1.0`. Preguntas abiertas: Q-1, Q-2, Q-4, Q-5, Q-7 y Q-9 ([`questions.md`](questions.md)); ninguna bloquea `0.2.0`. |
-| **Último punto estable** | PR #11 fusionado en `version/0.1.0` (fase 1 hecha, CI verde). Fase 2 hecha y decidida por la persona (retro en `docs/records/retro-2026-12-21-version-0.1.0.md`; `S8` añadida a `0.2.0`). |
-| **Siguiente paso** | Fusionar el PR de `claude/r2-opt-tokens` en `version/0.1.0`; fase 3 (`reviewed.sh`) y PR de `version/0.1.0` a `main` con confirmación de la persona. Después `0.2.0`: **A1** en `claude/a1-tokenizador`. Antes de `0.3.0`, Q-4 con `grilling`. |
-| **Check** | `for f in .githooks/pre-commit .githooks/pre-push .githooks/commit-msg; do bash -n "$f"; done`, `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `PATH="$PWD/.venv/bin:$PATH" python3 .claude/gw/scripts/ci-local.py --validate`, `python3 .claude/gw/scripts/tests-after-main.py`, `.venv/bin/python -m unittest discover -s tests -p 'test_*.py'` (tras `uv sync`): verde en local (2026-12-20). Primeros tests propios: los de `tests/test_cli.py`. |
+| **Rama** | `claude/a1-tokenizador` (desde `version/0.2.0`, 2026-12-21), con PR a `version/0.2.0` ([`branches.md`](branches.md)). Presupuesto de compactaciones: 0. |
+| **Fase / tarea** | Versión `0.2.0` «Aula I»: **A1 hecha** (`src/gvmc/types/tiny/`: `tokenizer.py`, bytes y BPE, y `measure.py`; `tests/test_tokenizer.py`; lección en [`aula/a1-tokenizador.md`](aula/a1-tokenizador.md)). `0.1.0` cerrada. Preguntas abiertas: Q-1, Q-2, Q-4, Q-5, Q-7 y Q-9 ([`questions.md`](questions.md)); ninguna bloquea `0.2.0`. |
+| **Último punto estable** | `0.1.0` publicada: PR #14 fusionado en `main` (2026-12-21), tag `v0.1.0`, CI verde. `version/0.2.0` creada desde `main`. |
+| **Siguiente paso** | En una rama nueva `claude/a2-transformer` desde `origin/version/0.2.0`: **A2** (transformer mínimo: embeddings, atención, bloques; cada parte con su prueba); luego A3 a A5, T2 y el barrido S8. Antes de `0.3.0`, responder Q-4 con `grilling`. |
+| **Check** | `for f in .githooks/pre-commit .githooks/pre-push .githooks/commit-msg; do bash -n "$f"; done`, `python3 .claude/gw/scripts/md-links.py`, `python3 .claude/gw/scripts/agent-map.py`, `PATH="$PWD/.venv/bin:$PATH" python3 .claude/gw/scripts/ci-local.py --validate`, `python3 .claude/gw/scripts/tests-after-main.py`, `.venv/bin/python -m unittest discover -s tests -p 'test_*.py'` (tras `uv sync`): verde en local (2026-12-21). |
 
 ## Para la próxima publicación
 
@@ -21,16 +21,15 @@ con sus tres fases. No lleva código ni tag de modelo.
 
 ## Hecho (5 últimas)
 
-1. 2026-12-20 — Cierre de `0.0.0`: PR #1 y #2 fusionados en `version/0.0.0`; fase 1 hecha (1 hallazgo medio, arreglado); fase 2
+1. 2026-12-21 — A1: tokenizador a mano (bytes y BPE) en `src/gvmc/types/tiny/`, con su medida y su lección.
+2. 2026-12-20 — Cierre de `0.0.0`: PR #1 y #2 fusionados en `version/0.0.0`; fase 1 hecha (1 hallazgo medio, arreglado); fase 2
    (`gw-opt-tokens` y retro) decidida por la persona y aplicada: regla 8 de `branches.md`, `commitRefs: true`.
-2. 2026-12-20 — D3: la persona aprueba el DDD y el roadmap y añade DEC-14 (el repo guarda cómo se genera, no lo generado;
+3. 2026-12-20 — D3: la persona aprueba el DDD y el roadmap y añade DEC-14 (el repo guarda cómo se genera, no lo generado;
    los modelos viven en local), que responde a Q-3.
-3. 2026-12-20 — D1 y D2, segunda redacción tras el análisis con la persona: el producto es la mesa (DEC-4 a DEC-7 son
+4. 2026-12-20 — D1 y D2, segunda redacción tras el análisis con la persona: el producto es la mesa (DEC-4 a DEC-7 son
    suyas); roadmap de 12 versiones; Q-6 y Q-8 respondidas, Q-9 nueva. S7: `gvsd` activado y repo dado de alta.
-4. 2026-12-20 — D1 y D2 (primera redacción): DDD y roadmap por versiones (`0.0.0`-`1.0.0`), glosario del proyecto y preguntas Q-1 a Q-5; borrador
+5. 2026-12-20 — D1 y D2 (primera redacción): DDD y roadmap por versiones (`0.0.0`-`1.0.0`), glosario del proyecto y preguntas Q-1 a Q-5; borrador
    hasta que la persona los apruebe (D3).
-5. 2026-12-20 — S1: Galivelop-workflow v0.11.0 instalado (`gw-init`), repo público creado en GitHub con `main` y
-   `version/0.0.0`, licencia dual y README.
 
 ## Pendiente
 
