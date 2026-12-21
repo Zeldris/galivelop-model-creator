@@ -14,8 +14,8 @@ gvmc = "gvmc.cli:main"
 [dependency-groups]
 # Solo desarrollo: el linter de los workflows del CI (`ci-local.py --validate`; version de `actionlintVersion`).
 dev = ["actionlint-py==1.7.12.*"]
-# Los modelos de las lecciones (`types/tiny`): PyTorch solo como calculadora de matrices (DEC-15), rueda de CPU.
-aula = ["torch==2.16.*"]
+# Los modelos de las lecciones (`types/tiny`): PyTorch solo como calculadora de matrices (DEC-15), rueda de CPU. NumPy no se usa: sin él, torch avisa al importarse.
+aula = ["torch==2.16.*", "numpy==2.*"]
 
 [tool.uv]
 default-groups = ["dev", "aula"]

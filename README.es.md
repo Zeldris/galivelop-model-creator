@@ -10,7 +10,7 @@ de generar los modelos, nunca los modelos: pesos y datos se quedan en la máquin
 
 ## Estado
 
-Beta, fase de diseño (`0.0.0`): todavía no hay código. Todas las versiones `0.x` son beta. El diseño está en el
+Beta: la mesa se está construyendo, versión a versión. Todas las versiones `0.x` son beta. El diseño está en el
 [DDD](docs/ddd.md) y el orden de entrega, por versiones, en el [roadmap](docs/roadmap.md).
 
 ## Cómo se desarrolla
