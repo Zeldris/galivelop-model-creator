@@ -70,7 +70,7 @@ Un modelo diminuto entrenado en la CPU de la Deck, pieza a pieza. Cada tarea dej
 
 | Id | Tarea | Estado |
 |---|---|---|
-| A1 | Tokenizador a mano: bytes y BPE; qué es un token y por qué importa para el código. | pendiente |
+| A1 | Tokenizador a mano: bytes y BPE; qué es un token y por qué importa para el código. | hecho (2026-12-21) |
 | A2 | Transformer mínimo: embeddings, atención, bloques; cada parte con su prueba. | pendiente |
 | A3 | Entrenarlo en la CPU de la Deck con código de licencia permisiva: curva de pérdida, tiempo, °C y W. | pendiente |
 | A4 | Muestreo: temperatura, top-k y top-p; qué cambia en lo que escribe. | pendiente |
